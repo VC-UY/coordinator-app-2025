@@ -825,7 +825,7 @@ def _handle_task_output_files(task_id: str, volunteer_id: str, workflow_id: str,
             from django.conf import settings
             client = RedisClient.get_instance()
 
-            coordinator_host = getattr(settings, 'COORDINATOR_PUBLIC_HOST', '173.249.38.251')
+            coordinator_host = getattr(settings, 'COORDINATOR_PUBLIC_HOST', '77.216.156.186')
             coordinator_port = getattr(settings, 'COORDINATOR_PORT', 8001)
 
             # Notifier le manager que les fichiers sont prêts (canal générique)

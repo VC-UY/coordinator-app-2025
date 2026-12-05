@@ -124,3 +124,30 @@ export const fetchCommunicationStats = async () => {
     return {};
   }
 };
+
+/** Télécharge le ZIP expérience (meta + tasks + volunteers + summary). */
+export const downloadExperimentExport = async ({
+  experiment_id,
+  notes = '',
+  since = '',
+} = {}) => {
+  const res = await AxiosInstance.get('experiments/export.zip', {
+    params: {
+      experiment_id: experiment_id || undefined,
+      notes: notes || undefined,
+      since: since || undefined,
+    },
+    responseType: 'blob',
+    timeout: 120000,
+  });
+  const blob = new Blob([res.data], { type: 'application/zip' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  a.href = url;
+  a.download = `vcuy-coordinator-${experiment_id || 'exp'}-${stamp}.zip`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.URL.revokeObjectURL(url);
+};

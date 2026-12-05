@@ -131,7 +131,15 @@ def volunteer_active_task_count(volunteer) -> int:
         volunteer=volunteer,
         status__in=ACTIVE_ASSIGNMENT_STATUSES,
     ):
-        task = link.task
+        try:
+            task = link.task
+        except Exception:
+            # DBRef cassée (tâche purgée) — ne doit pas bloquer l'assignation
+            try:
+                link.delete()
+            except Exception:
+                pass
+            continue
         if not task:
             continue
         if _task_is_effectively_done(task):

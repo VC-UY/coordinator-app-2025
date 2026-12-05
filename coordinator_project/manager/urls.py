@@ -6,6 +6,7 @@ from .views import (
     ResourceUtilizationView
 )
 from .availability_views import AvailabilityPredictionsView, AvailabilityProbeNowView
+from .experiment_export import ExperimentExportView
 
 router = DefaultRouter()
 router.register(r'managers', ManagerViewSet, basename='manager')
@@ -20,5 +21,6 @@ urlpatterns = [
     path('analytics/resource_utilization/', ResourceUtilizationView.as_view(), name='resource-utilization'),
     path('availability-predictions/', AvailabilityPredictionsView.as_view(), name='availability-predictions'),
     path('availability-predictions/probe/', AvailabilityProbeNowView.as_view(), name='availability-probe-now'),
+    path('experiments/export.zip', ExperimentExportView.as_view(), name='experiment-export-zip'),
 ]
 urlpatterns += router.urls 

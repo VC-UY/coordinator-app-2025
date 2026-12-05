@@ -7,6 +7,7 @@ import AssignmentIcon from '@mui/icons-material/Assignment';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
 import PeopleIcon from '@mui/icons-material/People';
+import DownloadIcon from '@mui/icons-material/Download';
 import { Link } from 'react-router-dom';
 import {
   PieChart, Pie, Cell, Legend, Tooltip as RechartsTooltip, ResponsiveContainer,
@@ -21,6 +22,7 @@ import {
   fetchWorkflowsByStatus,
   fetchVolunteersByStatus,
   fetchWorkflowsWithTasks,
+  downloadExperimentExport,
 } from './apiHome';
 
 const COLORS = {
@@ -72,6 +74,23 @@ export default function Home() {
   const [recentWorkflows, setRecentWorkflows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [exporting, setExporting] = useState(false);
+
+  const handleExport = useCallback(async () => {
+    setExporting(true);
+    try {
+      const stamp = new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '');
+      await downloadExperimentExport({
+        experiment_id: `exp-${stamp}`,
+        notes: 'Export tableau de bord coordinateur',
+      });
+    } catch (err) {
+      console.error(err);
+      setError("Echec de l'export experience. Reessayez ou utilisez le script CLI.");
+    } finally {
+      setExporting(false);
+    }
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -117,12 +136,37 @@ export default function Home() {
 
   return (
     <Box sx={{ p: { xs: 2, md: 3 } }}>
-      <Typography variant="h4" fontWeight={800} color="#fff" mb={1}>
-        Tableau de bord
-      </Typography>
-      <Typography color="#00B0F0" mb={3}>
-        Vue d ensemble du reseau VolunSys-UY1
-      </Typography>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        justifyContent="space-between"
+        alignItems={{ xs: 'flex-start', sm: 'center' }}
+        spacing={2}
+        mb={3}
+      >
+        <Box>
+          <Typography variant="h4" fontWeight={800} color="#fff" mb={1}>
+            Tableau de bord
+          </Typography>
+          <Typography color="#00B0F0">
+            Vue d ensemble du reseau VolunSys-UY1
+          </Typography>
+        </Box>
+        <Button
+          variant="contained"
+          startIcon={exporting ? <CircularProgress size={18} color="inherit" /> : <DownloadIcon />}
+          onClick={handleExport}
+          disabled={exporting}
+          sx={{
+            background: 'linear-gradient(90deg, #00B0F0, #00D4FF)',
+            color: '#001428',
+            fontWeight: 700,
+            px: 2.5,
+            '&:hover': { background: 'linear-gradient(90deg, #00D4FF, #00B0F0)' },
+          }}
+        >
+          {exporting ? 'Export…' : 'Exporter experience'}
+        </Button>
+      </Stack>
 
       {error && (
         <Paper sx={{ ...cardSx, mb: 3, borderColor: '#FF4444' }}>

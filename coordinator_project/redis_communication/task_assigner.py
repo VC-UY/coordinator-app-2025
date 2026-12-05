@@ -195,8 +195,20 @@ def _cleanup_stale_active_assignments() -> int:
 
     released = 0
     for link in list(TaskAssignment.objects.filter(status__in=ACTIVE_ASSIGNMENT_STATUSES)):
-        task = link.task
-        vol = link.volunteer
+        try:
+            task = link.task
+        except Exception:
+            try:
+                link.delete()
+            except Exception:
+                pass
+            released += 1
+            logger.warning("Assignation orpheline (tâche introuvable) supprimée: %s", getattr(link, "id", None))
+            continue
+        try:
+            vol = link.volunteer
+        except Exception:
+            vol = None
         reason = None
         if not vol:
             reason = "volontaire manquant"
@@ -294,7 +306,7 @@ def _public_coordinator_host() -> str:
         parsed = urlparse(url if "://" in url else f"https://{url}")
         if parsed.hostname:
             return parsed.hostname
-    return "173.249.38.251"
+    return "77.216.156.186"
 
 
 def _rewrite_input_data_for_volunteer(
@@ -749,12 +761,22 @@ def republish_assigned_tasks(limit: int = 50) -> Dict[str, Any]:
     for assignment in TaskAssignment.objects(status="ASSIGNED").order_by("assigned_at"):
         if republished >= limit:
             break
-        task = assignment.task
+        try:
+            task = assignment.task
+        except Exception:
+            try:
+                assignment.delete()
+            except Exception:
+                pass
+            continue
         if not task or float(task.progress or 0) > 0:
             continue
         if str(task.status or "").upper() not in ("ASSIGNED", "PENDING", "CREATED"):
             continue
-        vol = assignment.volunteer
+        try:
+            vol = assignment.volunteer
+        except Exception:
+            vol = None
         if not vol:
             continue
         vid = str(vol.id)

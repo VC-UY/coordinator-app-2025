@@ -78,6 +78,8 @@ class CoordinatorAuthMiddleware:
         '/api/auth/session/',
         '/api/system-health/',
         '/api/internal/managers/',
+        # Export expérience (mémoire) — GET ZIP, pas de mutation
+        '/api/experiments/export.zip',
     )
 
     # Lecture seule pour services internes (site public, manager)
@@ -87,6 +89,7 @@ class CoordinatorAuthMiddleware:
         '/api/workflows/',
         '/api/managers/',
         '/api/system-health/',
+        '/api/experiments/',
     )
 
     def __init__(self, get_response):
