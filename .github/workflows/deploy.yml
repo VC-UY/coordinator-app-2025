@@ -77,10 +77,10 @@ jobs:
             done
 
             for i in 1 2 3 4 5 6; do
-              curl -sf http://127.0.0.1:8001/api/system-health/ && break
+              curl -sf http://127.0.0.1:28411/api/system-health/ && break
               sleep 10
             done
-            curl -sf http://127.0.0.1:8001/api/system-health/
+            curl -sf http://127.0.0.1:28411/api/system-health/
             echo "Coordinator OK"
 
       - name: Smoke test public URL

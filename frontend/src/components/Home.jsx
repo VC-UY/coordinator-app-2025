@@ -38,9 +38,11 @@ const COLORS = {
 
 const cardSx = {
   p: 3,
-  borderRadius: 2,
-  background: 'linear-gradient(135deg, rgba(0, 32, 96, 0.7) 0%, rgba(0, 20, 64, 0.7) 100%)',
-  border: '2px solid rgba(0, 180, 240, 0.3)',
+  borderRadius: 3,
+  background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.78) 0%, rgba(11, 17, 32, 0.88) 100%)',
+  border: '1px solid rgba(148, 163, 184, 0.14)',
+  backdropFilter: 'blur(12px)',
+  boxShadow: '0 10px 30px -12px rgba(2, 6, 23, 0.7)',
 };
 
 const StatCard = ({ label, value, icon, to }) => (
@@ -284,7 +286,7 @@ export default function Home() {
                 <Box>
                   <Typography color="#fff" fontWeight={700}>{wf.name}</Typography>
                   <Typography variant="body2" color="#00B0F0">
-                    Manager: {wf.owner_email || wf.owner_username || '—'}
+                    Manager: {wf.owner_email || wf.owner_username || '-'}
                   </Typography>
                 </Box>
                 <Stack direction="row" spacing={1} alignItems="center">

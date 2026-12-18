@@ -87,7 +87,7 @@ export default function SystemStatus() {
             <Grid item xs={12} sm={6} md={3} key={item.label}>
               <Box sx={{ p: 2, borderRadius: 2, background: 'rgba(0,180,240,0.08)' }}>
                 <Typography variant="caption" color="#00B0F0">{item.label}</Typography>
-                <Typography variant="h6" color="#fff">{item.value ?? '—'}</Typography>
+                <Typography variant="h6" color="#fff">{item.value ?? '-'}</Typography>
               </Box>
             </Grid>
           ))}

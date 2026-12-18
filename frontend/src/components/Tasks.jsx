@@ -139,7 +139,7 @@ export default function Tasks() {
               />
             </Tooltip>
           </Stack>
-          <Typography color="#00B0F0">Par workflow et par manager — mise à jour instantanée</Typography>
+          <Typography color="#38BDF8">Par workflow et par manager, mise a jour instantanee</Typography>
         </Box>
         <Button startIcon={<RefreshIcon />} onClick={load} sx={{ color: '#00D4FF' }}>
           Actualiser
@@ -223,10 +223,10 @@ export default function Tasks() {
                         >
                           {task.workflow_name || task.workflow}
                         </Button>
-                      ) : '—'}
+                      ) : '-'}
                     </TableCell>
                     <TableCell sx={{ color: '#00B0F0' }}>
-                      {task.owner_email || task.owner_username || '—'}
+                      {task.owner_email || task.owner_username || '-'}
                     </TableCell>
                     <TableCell sx={{ color: '#cbd5e1' }}>
                       {task.assigned_to_name || 'non assignee'}

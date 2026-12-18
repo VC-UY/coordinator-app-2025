@@ -213,7 +213,7 @@ export default function Workflows() {
                   {group.workflows.map((wf) => (
                     <TableRow key={wf.id}>
                       <TableCell sx={{ color: '#fff' }}>{wf.name}</TableCell>
-                      <TableCell sx={{ color: '#cbd5e1' }}>{wf.workflow_type || '—'}</TableCell>
+                      <TableCell sx={{ color: '#cbd5e1' }}>{wf.workflow_type || '-'}</TableCell>
                       <TableCell>
                         <Chip
                           size="small"

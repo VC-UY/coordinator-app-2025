@@ -14,12 +14,12 @@ const cardSx = {
 };
 
 function pct(v) {
-  if (v == null || Number.isNaN(Number(v))) return '—';
+  if (v == null || Number.isNaN(Number(v))) return '-';
   return `${(Number(v) * 100).toFixed(0)}%`;
 }
 
 function num(v, digits = 1) {
-  if (v == null || Number.isNaN(Number(v))) return '—';
+  if (v == null || Number.isNaN(Number(v))) return '-';
   return Number(v).toFixed(digits);
 }
 
@@ -28,7 +28,7 @@ function launchLabel(row) {
     return 'INDISPONIBLE';
   }
   if (row.launch == null && row.launch_assumed) return 'ASSUMÉ';
-  if (row.launch == null) return '—';
+  if (row.launch == null) return '-';
   return row.launch ? 'OUI' : 'NON';
 }
 
@@ -37,7 +37,7 @@ function sourceShort(row) {
   if (s === 'redis_probe') return 'Redis live';
   if (s === 'site_telemetry_fallback') return 'fallback site';
   if (s === 'timeout') return 'timeout';
-  return s || '—';
+  return s || '-';
 }
 
 function detailOf(row) {
@@ -51,10 +51,10 @@ function reasonOf(row) {
   if (d.launch_block_reason) return d.launch_block_reason;
   if (row.launch_block_reason) return row.launch_block_reason;
   if (row.source === 'site_telemetry_fallback') return 'redis_live_down';
-  if (row.error && row.error !== '—') return String(row.error).slice(0, 40);
+  if (row.error && row.error !== '-' && row.error !== '\u2014') return String(row.error).slice(0, 40);
   if (row.launch) return 'ok';
   if (row.launch === false) return 'below_threshold';
-  return '—';
+  return '-';
 }
 
 export default function AvailabilityPredictions() {
@@ -151,7 +151,7 @@ export default function AvailabilityPredictions() {
 
       <Paper sx={cardSx}>
         {latest.length === 0 ? (
-          <Typography sx={{ color: '#94a3b8' }}>Aucune sonde — cliquez « Sonder ».</Typography>
+          <Typography sx={{ color: '#94a3b8' }}>Aucune sonde, cliquez « Sonder ».</Typography>
         ) : (
           <TableContainer sx={{ overflowX: 'auto' }}>
             <Table size="small">
